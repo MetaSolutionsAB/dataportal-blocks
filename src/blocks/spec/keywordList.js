@@ -67,6 +67,6 @@ export default {
   template: `<dt>{{nls "spec.keyword"}}</dt>
     {{#each keywords}}<dd{{#if lang}} lang="{{lang}}"{{/if}}{{#if overflow}} hidden="until-found" data-kw-overflow{{/if}}>{{value}}</dd>{{/each}}
     {{#if keywordsOverflow}}<dd class="esbKeywordToggle">
-      <button data-kw-toggle aria-expanded="false">{{nls "general.showMore"}}</button>
+      <button data-kw-toggle aria-expanded="false">{{labelMore}}</button>
       </dd>{{/if}}`,
 };
