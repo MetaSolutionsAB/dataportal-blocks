@@ -7,6 +7,32 @@ downstream CSS selectors can rely on, and which NLS keys and block params moved.
 The block-level detail behind each entry lives in `src/README.md` and the block
 docstrings.
 
+## 1.0.0 — 2026-12-01
+
+**Requires an EntryScape Blocks runtime 1.20.0 or later.** The `lang` marking
+below uses the runtime's `langattr` helper; on earlier runtimes the concept
+page, the specification's resource descriptor rows and the AP status fail to
+render. The `respec` NLS group is gone, merged into `ap`, so a host overriding
+any `respec.*` key needs to move the override. No block, parameter or `esb*`
+class changes.
+
+### Changed
+
+- **The `respec` NLS keys moved to the `ap` group** under the same names, except
+  `respec.createdBy`, which is now `ap.publisher`.
+- **The AP header labels `dcterms:publisher` as "Utgivare" / "Publisher"**,
+  instead of "Skapad av" / "Created by".
+- **Values in another language than the page are marked with `lang`.** This
+  covers a concept's alternative labels (each now wrapped in a `<span>`), the
+  resource descriptor roles' `<dd>`, the AP status (wrapped in a `<span>` inside
+  the parentheses), and literal values in the infoboxes' reference lists, such
+  as `rdfs:seeAlso`. A value in the page's language gets no attribute.
+- **Resource descriptors show only roles from the PROF role vocabulary.** Any
+  other role has no label and used to render an empty `<dd>`; it is now left
+  out, and the role group is omitted when a descriptor has no PROF role.
+- **The PROF and terms templates are loaded from production Editera**
+  (`editera.dataportal.se`) instead of the sandbox.
+
 ## 0.6.0 — 2026-10-02
 
 **Requires an EntryScape Blocks runtime 1.19.1 or later.** The metadata
