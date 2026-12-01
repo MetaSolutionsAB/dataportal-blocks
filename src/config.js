@@ -9,8 +9,8 @@ export default {
   bundles: [
     'https://static.infra.entryscape.com/suite/latest/templates/dcat3.json',
     'https://static.infra.entryscape.com/suite/latest/templates/rdfs.json', // rdfs bundled with Blocks is minimal
-    'https://sandbox.editera.dataportal.se/theme/templates/prof.json', // todo: update
-    'https://sandbox.editera.dataportal.se/theme/templates/terms.json', // todo: update
+    'https://editera.dataportal.se/theme/templates/prof.json',
+    'https://editera.dataportal.se/theme/templates/terms.json',
   ],
   // terms.json needs skosBundle + dctermsBundle for most of the item ids it
   // references, and escBundle for skosmos:relations. No per-bundle selection
