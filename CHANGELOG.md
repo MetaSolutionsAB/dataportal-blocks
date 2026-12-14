@@ -7,6 +7,30 @@ downstream CSS selectors can rely on, and which NLS keys and block params moved.
 The block-level detail behind each entry lives in `src/README.md` and the block
 docstrings.
 
+## 1.1.0 — 2026-12-14
+
+`dist/blocks.js` is unchanged and still requires an EntryScape Blocks runtime
+1.20.0 or later. **`dist/blocks.min.js` now requires Blocks 1.21.0 or later.**
+No block, parameter, NLS key or `esb*` class changes.
+
+### Changed
+
+- **`dist/blocks.min.js` is built with precompiled Handlebars templates.** It
+  renders the same, needs Blocks 1.21.0 or later, and works under a Content
+  Security Policy without `unsafe-eval`. A host on an older runtime should load
+  `dist/blocks.js`.
+
+### Added
+
+- **`dist/blocks.precompiled.js`**, a readable bundle with precompiled
+  templates, with the same requirements as `dist/blocks.min.js`.
+
+### Maintenance
+
+- **Vulnerable development dependencies are updated**, clearing all open
+  Dependabot and `pnpm audit` advisories. They affected only the build and
+  local-server tooling, never the bundle itself.
+
 ## 1.0.1 — 2026-12-14
 
 No runtime requirement change, and no block, parameter or `esb*` class changes.
