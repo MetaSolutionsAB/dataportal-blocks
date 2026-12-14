@@ -7,6 +7,18 @@ downstream CSS selectors can rely on, and which NLS keys and block params moved.
 The block-level detail behind each entry lives in `src/README.md` and the block
 docstrings.
 
+## 1.0.1 — 2026-12-14
+
+No runtime requirement change, and no block, parameter or `esb*` class changes.
+
+### Fixed
+
+- **A specification with more than ten resource descriptors splits them into
+  introduced and reused correctly.** Both lists showed every descriptor, so
+  inherited descriptors also appeared as introduced and the specification's own
+  as reused. The rows in both lists are now newest-modified first, the order
+  specifications with ten or fewer descriptors already had.
+
 ## 1.0.0 — 2026-12-01
 
 **Requires an EntryScape Blocks runtime 1.20.0 or later.** The `lang` marking
