@@ -344,6 +344,9 @@ Run the bundler from the project root:
 blocks-bundler
 ```
 
-The output is written to `dist/blocks.js` (readable IIFE) and
-`dist/blocks.min.js` (terser-minified). Load `dist/blocks.js` from your
-HTML to get `window.__entryscape_config` populated.
+The output is written to `dist/blocks.js` (readable IIFE),
+`dist/blocks.precompiled.js` (readable, with the Handlebars templates
+precompiled) and `dist/blocks.min.js` (terser-minified, also precompiled).
+Load `dist/blocks.js` from your HTML to get `window.__entryscape_config`
+populated. The two precompiled bundles need EntryScape Blocks 1.21 or later,
+and work under a Content Security Policy without `unsafe-eval`.
