@@ -1,7 +1,15 @@
+import {
+  loadRelationTargets,
+  targetsMatching,
+} from '../common/scripts/relationTargets.js';
+
 /*
 Todo:
 * Drop the `sr-only` span once the runtime names custom expand buttons itself.
-* Blocked by BLOCKS-473
+  Blocked by BLOCKS-473.
+* Drop `entries` once the runtime applies `constraints` to a relation with more
+  than ten targets, leaving the rows to `relation` + `constraints` again.
+  Blocked by BLOCKS-323.
 */
 /**
  * List of a specification's Resource Descriptors (`prof:hasResource`). Each row
@@ -22,6 +30,17 @@ Todo:
  * are listed; any other role has no label to show and is left out, and the role
  * group is omitted when none of the roles is a PROF role.
  *
+ * Rows are built by `entries` rather than by the runtime following `relation`,
+ * which drops `constraints` once a specification has more than ten descriptors
+ * (BLOCKS-323) — both extenders then listed every descriptor. `entries` loads
+ * the `relation` targets and applies the block's `constraints` on the client
+ * (`targetsMatching` in `common/scripts/relationTargets.js`, presence
+ * constraints only), newest-modified first — the runtime's default order;
+ * `sortOrder` and `blocks_sortOrder` are not honoured. As on the runtime's own
+ * path for more than ten targets, the rows are not restricted to public
+ * entries and the global filter does not reach them, so a visitor signed in
+ * to the store also sees descriptors only they can read.
+ *
  * Params:
  * - `hl` (4) — heading level for each row's title.
  * - `placeholderText` — NLS key shown when the list is empty (overridden by the
@@ -37,6 +56,15 @@ export default {
   semanticHtml: true,
   hl: 4,
   relation: 'prof:hasResource',
+  entries: async (entry, conf, registry) =>
+    targetsMatching(
+      await loadRelationTargets(registry, entry, conf.relation),
+      conf.constraints
+    ).sort(
+      (a, b) =>
+        b.getEntryInfo().getModificationDate() -
+        a.getEntryInfo().getModificationDate()
+    ),
   dependencyproperties: 'prof:isInheritedFrom',
   expandButton: false,
   listbody: '<div class="esbResourceDescriptors">{{body}}</div>',
