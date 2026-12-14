@@ -62,3 +62,38 @@ export const targetsOfType = (targets, rdftype) => {
     )
   );
 };
+
+/**
+ * Keep the targets satisfying a block's `constraints`, checked on the client.
+ *
+ * The runtime drops `constraints` on a relation with more than ten targets
+ * (BLOCKS-323), so a list filtering a relation has to apply them itself. Only
+ * the presence form is implemented — `'pred': '<*>'` keeps the targets with a
+ * URI value for `pred`, `'~pred': '<*>'` those without — matching what the
+ * runtime's Solr query does for it. Several constraints must all hold, as they
+ * do in the query. Any other form throws rather than being skipped: a silently
+ * ignored constraint is the very failure this exists to work around.
+ *
+ * @param {Array<object>} targets - loaded entries, as returned by
+ *   `loadRelationTargets`
+ * @param {object} [constraints] - the block's `constraints`
+ * @returns {Array<object>} the targets satisfying every constraint, in the
+ *   order given
+ */
+export const targetsMatching = (targets, constraints = {}) => {
+  const tests = Object.entries(constraints).map(([key, value]) => {
+    if (value !== '<*>') {
+      throw new TypeError(
+        `targetsMatching: only '<*>' constraints are supported, got ${key}: ${JSON.stringify(value)}.`
+      );
+    }
+    const negated = key.startsWith('~');
+    const predicate = negated ? key.slice(1) : key;
+    return (target) =>
+      target
+        .getAllMetadata()
+        .find(target.getResourceURI(), predicate)
+        .some((stmt) => stmt.getType() === 'uri') !== negated;
+  });
+  return targets.filter((target) => tests.every((test) => test(target)));
+};
